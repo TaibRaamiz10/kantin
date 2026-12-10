@@ -1,5 +1,6 @@
+const MATA_WANG = 'RM';
 // 1. Senarai menu: setiap item ada nama dan harga
-const menu = [
+const senaraiMenu = [
   { nama: 'Nasi Lemak Biasa', harga: 3.00 },
   { nama: 'Mi Goreng', harga: 4.00 },
   { nama: 'Roti Canai', harga: 1.50 },
@@ -13,15 +14,24 @@ const hariIni = new Date().toLocaleDateString('ms-MY', {
 document.querySelector('#tarikh').textContent = hariIni;
 // 3. Untuk setiap item menu, cipta satu kad dan masukkan ke dalam senarai
 const senarai = document.querySelector('#senarai-menu');
-for (const item of menu) {
+for (const item of senaraiMenu) {
   const li = document.createElement('li');
   li.className = 'kad-menu';
   const nama = document.createElement('span');
   nama.textContent = item.nama;
   const harga = document.createElement('span');
   harga.className = 'harga';
-  harga.textContent = 'RM' + item.harga.toFixed(2);
+  harga.textContent = MATA_WANG + item.harga.toFixed(2);
   li.append(nama, harga);
   senarai.append(li);
 }
-console.log('App Kantin KVKS sedia. Bilangan menu:', menu.length);
+console.log('App Kantin KVKS sedia. Bilangan menu:', senaraiMenu.length);
+
+// Daftarkan service worker supaya app dan aset asas tersedia di luar talian.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((ralat) => {
+      console.error('Service worker gagal didaftarkan:', ralat);
+    });
+  });
+}
